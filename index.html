@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မင်္ဂလာဖိတ်ကြားလွှာ — မောင်ထက်လင်း &amp; မချမ်းမြေ့နိုင် (ချမ်းချမ်း)</title>
+  <meta property="og:title" content="မင်္ဂလာဖိတ်ကြားလွှာ — မောင်ထက်လင်း &amp; မချမ်းမြေ့နိုင်" />
+  <meta property="og:description" content="၂၀၂၆ ဒီဇင်ဘာလ ၂၅ ရက် (ညနေ ၅:၀၀ မှ ၁၀:၀၀ နာရီအထိ) — လမိုင် Mealprep Beachside" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fdf8f5;
+      --bg-blush: #fdf0f3;
+      --bg-sky: #eef6fc;
+      --gold: #b88b3a;
+      --gold-light: #e5c687;
+      --gold-deep: #8c6420;
+      --ink: #2c2426;
+      --muted: #6b5b60;
+      --sky-accent: #4c8ab8;
+      --rose-accent: #c96b84;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --shadow: 0 18px 45px rgba(92, 62, 54, 0.1);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Noto Sans Myanmar', 'Padauk', sans-serif;
+      background: radial-gradient(circle at top left, #eef6fc 0%, #fdf8f5 45%, #fdf0f3 100%);
+      color: var(--ink);
+      line-height: 1.75;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle floating petals */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -40px;
+      width: 14px;
+      height: 10px;
+      border-radius: 100% 0 100% 0;
+      opacity: 0.55;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-40px) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.6;
+      }
+      85% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(105vh) translateX(45px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Scroll Cover Overlay */
+    #cover {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(155deg, #e7f2fa 0%, #fbf5f0 52%, #fae8ed 100%);
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0.8s ease;
+    }
+
+    #cover.opened {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-box {
+      max-width: 440px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid var(--gold-light);
+      border-radius: 28px;
+      padding: 36px 26px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(130, 95, 60, 0.16);
+      position: relative;
+    }
+
+    .scroll-roller {
+      height: 14px;
+      background: linear-gradient(90deg, #9c7228, #f2d89b, #b88b3a, #f2d89b, #9c7228);
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(140, 100, 32, 0.25);
+    }
+
+    .scroll-roller.top {
+      margin-bottom: 24px;
+    }
+
+    .scroll-roller.bottom {
+      margin-top: 24px;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-deep);
+      background: linear-gradient(90deg, #eef6fc, #fdf0f3);
+      border: 1px solid var(--gold-light);
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 10px;
+    }
+
+    .cover-couple {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .cover-amp {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--rose-accent);
+      display: block;
+      line-height: 1.1;
+      margin: 2px 0;
+    }
+
+    .cover-date {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 10px;
+      margin-bottom: 24px;
+    }
+
+    .open-btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, #b88b3a 0%, #d9b166 50%, #9f7428 100%);
+      color: #fff;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 14px 30px;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px rgba(159, 116, 40, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .open-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(159, 116, 40, 0.45);
+    }
+
+    /* Music floating button */
+    .music-toggle {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 60;
+      border: 1px solid var(--gold-light);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--gold-deep);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 10px 15px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 16px 96px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(229, 198, 135, 0.55);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--gold-deep);
+      background: #fdf5e4;
+      border: 1px solid var(--gold-light);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h2.section-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .gold-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+      margin: 18px 0;
+    }
+
+    /* Hero Card */
+    .hero-card {
+      text-align: center;
+      padding: 36px 22px;
+      background: linear-gradient(180deg, rgba(238, 246, 252, 0.92) 0%, rgba(255, 255, 255, 0.95) 55%, rgba(253, 240, 243, 0.92) 100%);
+    }
+
+    .hero-kicker {
+      font-size: 0.95rem;
+      color: var(--gold-deep);
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .hero-names {
+      font-size: clamp(1.45rem, 4.5vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .hero-and {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.9rem;
+      color: var(--rose-accent);
+      margin: 4px 0;
+    }
+
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Parents & Invitation */
+    .parents-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .parent-box {
+      border-radius: 18px;
+      padding: 18px;
+      border: 1px solid rgba(184, 139, 58, 0.25);
+    }
+
+    .parent-box.groom {
+      background: linear-gradient(160deg, #eef6fc 0%, #ffffff 100%);
+    }
+
+    .parent-box.bride {
+      background: linear-gradient(160deg, #fdf0f3 0%, #ffffff 100%);
+    }
+
+    .parent-role {
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .groom .parent-role {
+      color: var(--sky-accent);
+    }
+
+    .bride .parent-role {
+      color: var(--rose-accent);
+    }
+
+    .parent-line {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .person-highlight {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .invite-letter {
+      text-align: center;
+      background: #fffdfb;
+      border: 1px dashed var(--gold-light);
+      border-radius: 18px;
+      padding: 20px 18px;
+      margin-top: 18px;
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    /* Calendar & Countdown */
+    .calendar-wrap {
+      max-width: 360px;
+      margin: 14px auto 22px;
+      background: #ffffff;
+      border: 1px solid rgba(184, 139, 58, 0.35);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.04);
+    }
+
+    .cal-header {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-deep);
+      margin-bottom: 12px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .cal-dow {
+      font-weight: 700;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      position: relative;
+      color: var(--ink);
+    }
+
+    .cal-day.empty {
+      visibility: hidden;
+    }
+
+    .cal-day.wedding-day {
+      background: linear-gradient(135deg, #e57a95, #c96b84);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(201, 107, 132, 0.4);
+    }
+
+    .cal-day.wedding-day::after {
+      content: "♥";
+      position: absolute;
+      top: -7px;
+      right: -3px;
+      font-size: 0.72rem;
+      color: var(--gold-deep);
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .cd-box {
+      background: linear-gradient(180deg, #eef6fc, #fdf0f3);
+      border: 1px solid rgba(184, 139, 58, 0.3);
+      border-radius: 16px;
+      padding: 14px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .cd-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Venue & Map */
+    .venue-box {
+      background: linear-gradient(135deg, #eef6fc 0%, #fdf0f3 100%);
+      border-radius: 18px;
+      padding: 20px;
+      border: 1px solid rgba(184, 139, 58, 0.3);
+    }
+
+    .venue-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .venue-time {
+      font-size: 0.96rem;
+      color: var(--gold-deep);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--gold-light);
+    }
+
+    .btn-primary:hover,
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Video Section */
+    .video-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(184, 139, 58, 0.35);
+      background: #141112;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+    }
+
+    .video-wrap video {
+      width: 100%;
+      max-height: 460px;
+      display: block;
+      background: #000;
+    }
+
+    .album-link-wrap {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .album-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #b88b3a 0%, #d9b166 50%, #9f7428 100%);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(159, 116, 40, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .album-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Gallery */
+    .gallery-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      background: #f3ece8;
+      border: 1px solid rgba(184, 139, 58, 0.25);
+      cursor: pointer;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.04);
+    }
+
+    .photo-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 18px 10px 8px;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.58));
+      color: #fff;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+
+    .photo-note {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(20, 15, 18, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox img {
+      max-width: 100%;
+      max-height: 86vh;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+    }
+
+    /* Gift / KPay & Thai Bank Grid */
+    .gift-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .gift-box {
+      background: #fffdfb;
+      border: 1px solid rgba(184, 139, 58, 0.35);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .gift-box.kpay {
+      background: linear-gradient(170deg, #eef6fc 0%, #ffffff 100%);
+    }
+
+    .gift-box.thai-bank {
+      background: linear-gradient(170deg, #fdf0f3 0%, #ffffff 100%);
+    }
+
+    .gift-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .gift-qr-img {
+      width: 180px;
+      height: 180px;
+      object-fit: contain;
+      margin: 12px auto;
+      border-radius: 14px;
+      border: 1px solid rgba(184, 139, 58, 0.3);
+      background: #ffffff;
+      padding: 6px;
+      display: block;
+    }
+
+    .acc-info {
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .copy-acc-btn {
+      appearance: none;
+      border: 1px solid var(--gold-light);
+      background: #ffffff;
+      color: var(--gold-deep);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .copy-acc-btn:hover {
+      background: #fdf5e4;
+      transform: translateY(-1px);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 72px;
+      transform: translateX(-50%) translateY(20px);
+      background: #2c2426;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 150;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .footer-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+
+    .thanks-text {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 22px 16px;
+      }
+      .countdown-grid {
+        gap: 6px;
+      }
+      .cd-num {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- Cover Scroll -->
+  <div id="cover">
+    <div class="scroll-box">
+      <div class="scroll-roller top"></div>
+      <div class="cover-badge">DIGITAL WEDDING INVITATION</div>
+      <div class="cover-title">မင်္ဂလာဖိတ်ကြားလွှာ</div>
+      <div class="cover-couple">မောင်ထက်လင်း</div>
+      <span class="cover-amp">&amp;</span>
+      <div class="cover-couple">မချမ်းမြေ့နိုင် (ခ) ချမ်းချမ်း</div>
+      <div class="cover-date">၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၅ ရက် (သောကြာနေ့)</div>
+      <button type="button" class="open-btn" id="openInvitationBtn">ဖိတ်စာဖွင့်ကြည့်ရန်</button>
+      <div class="scroll-roller bottom"></div>
+    </div>
+  </div>
+
+  <!-- Music Toggle -->
+  <button type="button" class="music-toggle" id="musicBtn" aria-label="တေးဂီတ ဖွင့်/ပိတ်">
+    <span id="musicIcon">♪</span>
+    <span id="musicLabel">တေးဂီတ ဖွင့်ရန်</span>
+  </button>
+
+  <div class="toast" id="toast">ကူးယူပြီးပါပြီ</div>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="card visible hero-card">
+      <div class="hero-kicker">မင်္ဂလာဧည့်ခံပွဲသို့ ကြွရောက်ချီးမြှင့်ပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်</div>
+      <h1 class="hero-names">
+        မောင်ထက်လင်း
+        <span class="hero-and">&amp;</span>
+        မချမ်းမြေ့နိုင် (ခ) ချမ်းချမ်း
+      </h1>
+      <p class="hero-sub">၂၅ . ၁၂ . ၂၀၂၆ · ညနေ ၅:၀၀ နာရီမှ ၁၀:၀၀ နာရီအထိ · လမိုင် Mealprep Beachside</p>
+    </section>
+
+    <!-- Parents & Invitation Section -->
+    <section class="card">
+      <span class="section-tag">မိဘနှစ်ပါးနှင့် ဖိတ်ကြားလွှာ</span>
+      <h2 class="section-title">မင်္ဂလာမောင်နှံ မိတ်ဆက်</h2>
+
+      <div class="parents-grid">
+        <div class="parent-box groom">
+          <div class="parent-role">သတို့သားဘက်မှ မိဘများ</div>
+          <p class="parent-line">တနင်္သာရီတိုင်းဒေသကြီး၊ လောင်းလုံးမြို့နယ်၊ ကဒက်ကြီးကျေးရွာနေ</p>
+          <p class="parent-line"><strong>ဦးကျော်ဦး + ဒေါ်ချိုချိုလွင်</strong> တို့၏သား</p>
+          <p class="parent-line">မချောစုမြတ်မွန် ၏အကို</p>
+          <p class="person-highlight">မောင်ထက်လင်း</p>
+        </div>
+
+        <div class="parent-box bride">
+          <div class="parent-role">သတို့သမီးဘက်မှ မိဘများ</div>
+          <p class="parent-line">ဧရာဝတီတိုင်းဒေသကြီး၊ မအူပင်မြို့နယ်၊ အမှတ်(၄၀)၊ ၃ လမ်း၊ ၂ ရပ်ကွက်နေ</p>
+          <p class="parent-line"><strong>ဦးမြင့်ဦးဇော် + ဒေါ်ခင်ခင်နု</strong> တို့၏သမီးငယ်</p>
+          <p class="person-highlight">မချမ်းမြေ့နိုင် (ခ) ချမ်းချမ်း</p>
+        </div>
+      </div>
+
+      <div class="invite-letter">
+        ချစ်ခင်လေးစားရပါသော မိတ်ဆွေ၊ သူငယ်ချင်းများနှင့် ဧည့်သည်တော်မွန်များအားလုံးကို မင်္ဂလာပျော်ရွှင်ဖွယ် အခါသမယလေးတွင် ရင်းရင်းနှီးနှီး ကြွရောက်ချီးမြှင့်ပေးပါရန် ဖိတ်ကြားအပ်ပါသည်။
+      </div>
+    </section>
+
+    <!-- Date, Calendar & Countdown -->
+    <section class="card">
+      <span class="section-tag">မင်္ဂလာရက်စွဲနှင့် အချိန်</span>
+      <h2 class="section-title">၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၂၅ ရက် (သောကြာနေ့)</h2>
+
+      <div class="calendar-wrap">
+        <div class="cal-header">ဒီဇင်ဘာ ၂၀၂၆ (December 2026)</div>
+        <div class="cal-grid" id="calendarGrid"></div>
+      </div>
+
+      <div class="countdown-grid" id="countdownGrid">
+        <div class="cd-box"><span class="cd-num" id="cdDays">00</span><span class="cd-label">ရက်</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdHours">00</span><span class="cd-label">နာရီ</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdMins">00</span><span class="cd-label">မိနစ်</span></div>
+        <div class="cd-box"><span class="cd-num" id="cdSecs">00</span><span class="cd-label">စက္ကန့်</span></div>
+      </div>
+    </section>
+
+    <!-- Venue & Map -->
+    <section class="card">
+      <span class="section-tag">ကျင်းပမည့် နေရာနှင့် အချိန်</span>
+      <h2 class="section-title">မင်္ဂလာတည်နေရာ</h2>
+      <div class="venue-box">
+        <div class="venue-name">လမိုင် Mealprep Beachside</div>
+        <div class="venue-time">ညနေ ၅:၀၀ နာရီမှ ၁၀:၀၀ နာရီအထိ</div>
+        <div class="btn-row">
+          <a class="btn-primary" href="https://maps.app.goo.gl/wjqFvDaAiz3fu5Vf8" target="_blank" rel="noopener noreferrer">
+            Google Map ဖွင့်ရန်
+          </a>
+          <button type="button" class="btn-secondary" id="copyMapBtn">
+            Location Link ကူးယူရန်
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wedding Video Section -->
+    <section class="card">
+      <span class="section-tag">မင်္ဂလာဗီဒီယို</span>
+      <h2 class="section-title">မင်္ဂလာအမှတ်တရ ဗီဒီယို</h2>
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" src="wedding.mp4">
+          သင့် Browser တွင် Video ဖွင့်၍ မရပါ။
+        </video>
+      </div>
+      <p class="photo-note">
+        * Repository ထဲတွင် <strong>wedding.mp4</strong> (25MB အောက်) ဖိုင်အမည်ဖြင့် ထည့်သွင်းထားပါက ဤနေရာတွင် တိုက်ရိုက် ကြည့်ရှုနိုင်ပါသည်။
+      </p>
+    </section>
+
+    <!-- Gallery -->
+    <section class="card">
+      <div class="gallery-top">
+        <div>
+          <span class="section-tag">ဓာတ်ပုံပြခန်း</span>
+          <h2 class="section-title" style="margin-bottom: 0;">မင်္ဂလာအမှတ်တရ ဓာတ်ပုံများ</h2>
+        </div>
+        <label class="btn-secondary" for="photoUploadInput">
+          ပုံအသစ်ရွေးရန်
+        </label>
+        <input type="file" id="photoUploadInput" accept="image/*" multiple style="display: none;" />
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+
+      <div class="album-link-wrap">
+        <!-- နောက်မှ Google Photos / Drive / Facebook Album Link ကို href="..." ထဲ ထည့်ပေးပါ -->
+        <a class="album-btn" id="fullAlbumLink" href="https://photos.app.goo.gl/b1CvpGhsQbCwHRED8" target="_blank" rel="noopener noreferrer">
+          ဓာတ်ပုံအားလုံး သွားကြည့်ရန် (Full Album)
+        </a>
+      </div>
+
+      <p class="photo-note">
+        * ဖိတ်စာထဲတွင် <code>photo1.jpg</code> မှ <code>photo5.jpg</code> အထိ ၅ ပုံ ထည့်ထားပြီး ကျန်ပုံအားလုံးကို အထက်ပါ Album Link မှ ကြည့်ရှုနိုင်ပါသည်။
+      </p>
+    </section>
+
+    <!-- KPay & Thai Bank / Wedding Gift Section -->
+    <section class="card">
+      <span class="section-tag">မင်္ဂလာလက်ဖွဲ့ ပေးပို့ရန်</span>
+      <h2 class="section-title">KBZPay &amp; Thai Bank Account</h2>
+      <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 14px;">
+        မင်္ဂလာလက်ဖွဲ့ ပေးပို့လိုပါက အောက်ပါ QR Code များကို Scan ဖတ်၍ ဖြစ်စေ၊ အကောင့်နံပါတ်ကို ကူးယူ၍ ဖြစ်စေ ပေးပို့နိုင်ပါသည်။
+      </p>
+
+      <div class="gift-grid">
+        <!-- KBZPay Box -->
+        <div class="gift-box kpay">
+          <div>
+            <div class="gift-title">KBZPay (မြန်မာ)</div>
+            <img class="gift-qr-img" src="kpay.jpg" alt="KBZPay QR Code" />
+            <div class="acc-info">
+              <div><strong>အကောင့်အမည်:</strong> <!-- KPay အမည် ထည့်ရန် --></div>
+              <div><strong>ဖုန်းနံပါတ်:</strong> <span id="kpayNumber"><!-- KPay နံပါတ် ထည့်ရန် --></span></div>
+            </div>
+          </div>
+          <button type="button" class="copy-acc-btn" data-copy-target="kpayNumber">
+            KPay နံပါတ် ကူးယူရန်
+          </button>
+        </div>
+
+        <!-- Thai Bank Box -->
+        <div class="gift-box thai-bank">
+          <div>
+            <div class="gift-title">Thai Bank / PromptPay (ထိုင်း)</div>
+            <img class="gift-qr-img" src="thaibank.jpg" alt="Thai Bank QR Code" />
+            <div class="acc-info">
+              <div><strong>ဘဏ်အမည်:</strong> <!-- ဘဏ်အမည် (ဥပမာ - Kasikorn / SCB) ထည့်ရန် --></div>
+              <div><strong>အကောင့်အမည်:</strong> <!-- Thai Bank အမည် ထည့်ရန် --></div>
+              <div><strong>အကောင့်နံပါတ်:</strong> <span id="thaiAccNumber"><!-- Thai Bank နံပါတ် ထည့်ရန် --></span></div>
+            </div>
+          </div>
+          <button type="button" class="copy-acc-btn" data-copy-target="thaiAccNumber">
+            Thai Bank နံပါတ် ကူးယူရန်
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thank You Footer -->
+    <section class="card footer-card">
+      <p class="thanks-text">ကျေးဇူးအထူးတင်ရှိပါသည်</p>
+      <p style="font-size: 0.94rem; color: var(--muted);">
+        မောင်ထက်လင်း &amp; မချမ်းမြေ့နိုင် (ခ) ချမ်းချမ်း နှင့် နှစ်ဖက်မိဘများ
+      </p>
+    </section>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="ဓာတ်ပုံ ကြည့်ရန်">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="ပိတ်ရန်">&times;</button>
+    <img id="lightboxImg" src="" alt="မင်္ဂလာဓာတ်ပုံ" />
+  </div>
+
+  <script>
+    // Floating soft petals
+    (function createPetals() {
+      const wrap = document.getElementById("petals");
+      const colors = ["#f5c2d1", "#cde4f7", "#f2d89b", "#f9dce3"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "petal";
+        el.style.left = (Math.random() * 100) + "%";
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (8 + Math.random() * 7) + "s";
+        el.style.animationDelay = (Math.random() * 8) + "s";
+        wrap.appendChild(el);
+      }
+    })();
+
+    // Gentle synthesized melody using Web Audio API (no external audio file needed)
+    let audioCtx = null;
+    let musicInterval = null;
+    let isPlaying = false;
+
+    const melodyNotes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 783.99];
+    let noteIdx = 0;
+
+    function playSoftTone(freq) {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audioCtx.currentTime + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 1.1);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 1.15);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      playSoftTone(melodyNotes[noteIdx % melodyNotes.length]);
+      noteIdx++;
+      musicInterval = setInterval(() => {
+        playSoftTone(melodyNotes[noteIdx % melodyNotes.length]);
+        noteIdx++;
+      }, 950);
+      document.getElementById("musicLabel").textContent = "တေးဂီတ ရပ်ရန်";
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      if (musicInterval) {
+        clearInterval(musicInterval);
+        musicInterval = null;
+      }
+      document.getElementById("musicLabel").textContent = "တေးဂီတ ဖွင့်ရန်";
+    }
+
+    document.getElementById("musicBtn").addEventListener("click", () => {
+      if (isPlaying) stopMusic();
+      else startMusic();
+    });
+
+    document.getElementById("openInvitationBtn").addEventListener("click", () => {
+      document.getElementById("cover").classList.add("opened");
+      startMusic();
+    });
+
+    // Scroll reveal for cards
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".card").forEach((card) => observer.observe(card));
+
+    // Calendar for December 2026 (Dec 1, 2026 is Tuesday -> 2 empty slots before Tue)
+    (function buildCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      const dows = ["တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "စနေ"];
+      dows.forEach((d) => {
+        const el = document.createElement("div");
+        el.className = "cal-dow";
+        el.textContent = d.slice(0, 3);
+        grid.appendChild(el);
+      });
+      // Dec 1, 2026 is Tuesday (index 2)
+      for (let i = 0; i < 2; i++) {
+        const empty = document.createElement("div");
+        empty.className = "cal-day empty";
+        grid.appendChild(empty);
+      }
+      for (let day = 1; day <= 31; day++) {
+        const el = document.createElement("div");
+        el.className = "cal-day" + (day === 25 ? " wedding-day" : "");
+        el.textContent = day;
+        grid.appendChild(el);
+      }
+    })();
+
+    // Countdown to Dec 25, 2026 17:00:00 +06:30 (Myanmar Time)
+    const targetTime = new Date("2026-12-25T17:00:00+06:30").getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      let diff = Math.max(0, targetTime - now);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff %= 1000 * 60 * 60 * 24;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff %= 1000 * 60 * 60;
+      const mins = Math.floor(diff / (1000 * 60));
+      diff %= 1000 * 60;
+      const secs = Math.floor(diff / 1000);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Toast helper
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    document.querySelectorAll(".copy-acc-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-copy-target");
+        const el = document.getElementById(targetId);
+        const text = el ? el.textContent.trim() : "";
+        if (!text) {
+          showToast("အကောင့်နံပါတ် မထည့်သွင်းရသေးပါ");
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast("အကောင့်နံပါတ် ကူးယူပြီးပါပြီ"));
+        } else {
+          showToast(text);
+        }
+      });
+    });
+
+    document.getElementById("copyMapBtn").addEventListener("click", () => {
+      const url = "https://maps.app.goo.gl/wjqFvDaAiz3fu5Vf8";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast("Location Link ကူးယူပြီးပါပြီ"));
+      } else {
+        showToast(url);
+      }
+    });
+
+    // Gallery photos (5 photos: photo1.jpg to photo5.jpg)
+    const initialPhotos = [
+      { src: "photo1.jpg", caption: "မင်္ဂလာအမှတ်တရ (၁)" },
+      { src: "photo2.jpg", caption: "မင်္ဂလာအမှတ်တရ (၂)" },
+      { src: "photo3.jpg", caption: "မင်္ဂလာအမှတ်တရ (၃)" },
+      { src: "photo4.jpg", caption: "မင်္ဂလာအမှတ်တရ (၄)" },
+      { src: "photo5.jpg", caption: "မင်္ဂလာအမှတ်တရ (၅)" }
+    ];
+
+    const galleryGrid = document.getElementById("galleryGrid");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    function renderGallery(items) {
+      galleryGrid.innerHTML = "";
+      items.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "photo-card";
+        card.innerHTML = `<img src="${item.src}" alt="${item.caption}" loading="lazy" /><div class="photo-caption">${item.caption}</div>`;
+        card.addEventListener("click", () => {
+          lightboxImg.src = item.src;
+          lightbox.classList.add("open");
+        });
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    renderGallery(initialPhotos);
+
+    document.getElementById("lightboxClose").addEventListener("click", () => {
+      lightbox.classList.remove("open");
+    });
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+
+    document.getElementById("photoUploadInput").addEventListener("change", (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const uploaded = files.map((file, idx) => ({
+        src: URL.createObjectURL(file),
+        caption: `မင်္ဂလာပုံ ${idx + 1}`
+      }));
+      renderGallery(uploaded);
+      showToast("ပုံအသစ်များ ပြောင်းလဲပြီးပါပြီ");
+    });
+  </script>
+</body>
+</html>
